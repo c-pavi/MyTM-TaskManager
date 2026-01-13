@@ -1,0 +1,20 @@
+<?php
+// db.php - database connection
+// 
+// INSTRUCTIONS:
+// 1. Copy this file to db.php
+// 2. Update the database credentials below to match your setup
+// 3. Make sure db.php is in .gitignore (it should not be committed to version control)
+
+$host = "localhost";
+$user = "root";      // default MAMP/WAMP username
+$pass = "root";      // MAMP on Mac often uses "root"; WAMP often uses ""
+$db   = "mylogin_db";
+
+// If you're on MAMP with a custom port (like 8889), you can add it like this:
+// $conn = mysqli_connect($host, $user, $pass, $db, 8889);
+$conn = mysqli_connect($host, $user, $pass, $db);
+
+if (!$conn) {
+    die("Database connection failed: " . mysqli_connect_error());
+}
